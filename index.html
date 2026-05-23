@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Conversor GTQ ↔ USD</title>
+
+<style>
+
+body{
+font-family:Arial;
+text-align:center;
+margin-top:90px;
+}
+
+input,button{
+padding:9px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+    <h2>Conversor GTQ ↔ USD</h2>
+
+    <div class="contenedor">
+        <input type="number" id="cantidad" placeholder="Cantidad">
+<select id="direccion">
+    <option value="gtq_to_usd">GTQ a USD</option>
+    <option value="usd_to_gtq">USD a GTQ</option>
+</select>
+<button onclick="convertir()">Convertir</button>
+<div id="resultado"></div>
+
+<script>
+async function convertir() {
+    let cant = document.getElementById("cantidad").value;
+    let dir = document.getElementById("direccion").value;
+    
+    let url = dir === "gtq_to_usd" 
+        ? `http://127.0.0.1:8000/convertir/${cant}` 
+        : `http://127.0.0.1:8000/convertir/usd_a_gtq/${cant}`;
+
+    let respuesta = await fetch(url);
+    let datos = await respuesta.json();
+
+    document.getElementById("resultado").innerHTML = dir === "gtq_to_usd" 
+        ? `USD: $${datos.dolares}` 
+        : `GTQ: Q${datos.quetzales}`;
+}
+</script>
+
+</body>
+</html>
